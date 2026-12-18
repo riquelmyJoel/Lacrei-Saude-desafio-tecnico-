@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Documentação Técnica — Lacrei Acolhe
 
-## Getting Started
+## 1. Visão geral
 
-First, run the development server:
+O Lacrei Acolhe é uma aplicação web demonstrativa de busca de profissionais de saúde. Sua estrutura foi desenvolvida utilizando Next.js, React e TypeScript, com foco em organização, reutilização de componentes e experiência do usuário.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 2. Arquitetura do projeto
+
+A aplicação utiliza o padrão de organização por componentes, separando páginas, elementos visuais, dados e configurações.
+
+```text
+src/
+├── app/
+│   ├── buscar/
+│   │   └── page.tsx
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── components/
+│   ├── Header/
+│   ├── Footer/
+│   ├── Home/
+│   └── SearchProfessionals/
+│
+├── data/
+│   └── professionals.ts
+│
+├── lib/
+│   └── StyledComponentsRegistry.tsx
+│
+├── styles/
+│   ├── GlobalStyles.ts
+│   └── theme.ts
+│
+└── test/
+    ├── setup.ts
+    └── render.tsx
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+*Estrutura ilustrativa: atualizar caso os diretórios reais sejam diferentes.*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 3. Tecnologias e responsabilidades
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Tecnologia | Responsabilidade |
+|---|---|
+| Next.js | Roteamento e estrutura da aplicação |
+| React | Construção dos componentes |
+| TypeScript | Tipagem e segurança do código |
+| Styled-Components | Estilização dos componentes |
+| Lucide React | Ícones da interface |
+| Vitest | Execução dos testes |
+| Testing Library | Testes de componentes |
 
-## Learn More
+## 4. Rotas da aplicação
 
-To learn more about Next.js, take a look at the following resources:
+| Rota | Descrição |
+|---|---|
+| `/` | Página inicial |
+| `/buscar` | Busca e listagem de profissionais |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 5. Componentização
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Header:** navegação principal e menu responsivo.
+- **Footer:** informações institucionais e links.
+- **Home:** apresentação da plataforma e chamadas para ação.
+- **SearchProfessionals:** filtros, resultados e visualização dos detalhes dos profissionais.
 
-## Deploy on Vercel
+## 6. Gerenciamento de dados
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Os profissionais são representados por dados simulados em `src/data/professionals.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A busca utiliza filtros no próprio Front-end, considerando informações como nome, especialidade e modalidade de atendimento.
+
+Não há integração com banco de dados ou API externa nesta versão demonstrativa.
+
+## 7. Estilização
+
+O projeto utiliza Styled-Components e um tema centralizado para organizar:
+
+- Cores.
+- Tipografia.
+- Espaçamentos.
+- Bordas.
+- Sombras.
+- Breakpoints responsivos.
+
+O `ThemeProvider` disponibiliza o tema aos componentes, enquanto o `StyledComponentsRegistry` auxilia na integração com a renderização do Next.js.
+
+## 8. Testes
+
+A estrutura de testes utiliza Vitest e React Testing Library.
+
+Os testes podem verificar:
+
+- Renderização dos componentes.
+- Funcionamento dos filtros.
+- Exibição dos resultados.
+- Navegação e elementos da interface.
+
+## 9. Acessibilidade e responsividade
+
+O desenvolvimento considera:
+
+- HTML semântico.
+- Navegação por teclado.
+- Indicadores de foco.
+- Contraste de cores.
+- Layout adaptável.
+- Preferência por redução de movimento.
+
+## 10. Decisões técnicas
+
+- Utilização de componentes independentes para facilitar manutenção.
+- Centralização dos estilos em um tema compartilhado.
+- Uso de dados locais para simular a experiência de busca.
+- TypeScript para reduzir erros relacionados aos tipos.
+- Testes automatizados para apoiar a validação dos componentes.
+
+## 11. Inteligência artificial
+
+A inteligência artificial foi utilizada como ferramenta de apoio ao planejamento, desenvolvimento, identificação de problemas, revisão de código e documentação.
+
+As sugestões foram avaliadas e adaptadas durante a implementação.
+
+## 12. Considerações finais
+
+O Lacrei Acolhe demonstra a aplicação de conceitos de desenvolvimento Front-end moderno, organização de código, responsividade, acessibilidade e qualidade de software.
