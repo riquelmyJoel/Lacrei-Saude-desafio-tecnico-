@@ -109,7 +109,7 @@ export const MenuButton = styled.button`
   width: 44px;
   height: 44px;
 
-  color: ${({ theme }) => theme.colors.primary};
+  color: ${({ theme }) => theme.colors.textLight};
   background: ${({ theme }) => theme.colors.primaryLight};
   border: none;
   border-radius: ${({ theme }) => theme.borderRadius.md};
